@@ -1,6 +1,7 @@
 include(GoogleTest)
 
-add_executable(unit_tests test_main.cpp)
+add_executable(unit_tests 
+    llm/ollama/test_ollama_api_serialize.cpp)
 
 target_include_directories(unit_tests PRIVATE
     ${CMAKE_SOURCE_DIR}/src
