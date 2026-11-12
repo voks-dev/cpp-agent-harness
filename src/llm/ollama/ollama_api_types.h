@@ -13,7 +13,7 @@ struct Message {
 
 struct ChatRequest {
   std::string model{};
-  std::vector<Message> message{};
+  std::vector<Message> messages{};
 };
 
 struct ChatResponse {
