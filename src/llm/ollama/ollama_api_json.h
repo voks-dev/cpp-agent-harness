@@ -1,10 +1,9 @@
-#ifndef OLLAMA_API_SERIZLIZE_H
-#define OLLAMA_API_SERIZLIZE_H
+#ifndef OLLAMA_API_JSON_H
+#define OLLAMA_API_JSON_H
 
 #include "llm/ollama/ollama_api_types.h"
 
 #include <nlohmann/json.hpp>
-
 
 namespace ollama {
 
@@ -19,7 +18,8 @@ inline void from_json(const nlohmann::json &j, Message &message) {
 
 inline void to_json(nlohmann::json &j, const ChatRequest &request) {
   j = nlohmann::json{{"model", request.model},
-                     {"messages", request.messages}};
+                     {"messages", request.messages},
+                     {"stream", request.stream}};
 }
 
 inline void from_json(const nlohmann::json &j, ChatResponse &response) {
@@ -28,7 +28,7 @@ inline void from_json(const nlohmann::json &j, ChatResponse &response) {
   j.at("message").get_to(response.message);
   j.at("done").get_to(response.done);
   j.at("done_reason").get_to(response.doneReason);
-} 
+}
 
 } // namespace ollama
 
