@@ -14,6 +14,7 @@ struct Message {
 struct ChatRequest {
   std::string model{};
   std::vector<Message> messages{};
+  bool stream{};
 };
 
 struct ChatResponse {
@@ -23,6 +24,6 @@ struct ChatResponse {
   bool done{false};
   std::string doneReason{};
 };
-}; // namespace ollama
+};  // namespace ollama
 
 #endif
