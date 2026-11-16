@@ -37,7 +37,10 @@ FetchContent_MakeAvailable(nlohmann_json cpp_httplib googletest)
 
 add_executable(cpp-agent-harness
       src/main.cpp 
-  )
+      src/llm/ollama/ollama_client.cpp
+      src/llm/ollama/ollama_api_presets.cpp
+      src/http_client.cpp   
+)
 
 target_include_directories(cpp-agent-harness PRIVATE src)
 
