@@ -50,3 +50,35 @@ TEST(OllamaApiSerializeTest, FromJsonThenChatResponse) {
   EXPECT_TRUE(response.done);
   EXPECT_EQ(response.doneReason, "stop");
 }
+
+TEST(OllamaApiSerializeTest, ToJsonSerializeChatResponse) {
+  ollama::ChatResponse original{"model", "2026-11-09T10:30:00.123456Z",
+                                ollama::Message{"assistant", "test message"},
+                                true, "stop"};
+
+  nlohmann::json j = original;
+
+  EXPECT_EQ(j.at("model").get<std::string>(), "model");
+  EXPECT_EQ(j.at("created_at").get<std::string>(),
+            "2026-11-09T10:30:00.123456Z");
+  EXPECT_EQ(j.at("message").at("role").get<std::string>(), "assistant");
+  EXPECT_EQ(j.at("message").at("content").get<std::string>(), "test message");
+  EXPECT_TRUE(j.at("done").get<bool>());
+  EXPECT_EQ(j.at("done_reason").get<std::string>(), "stop");
+}
+
+TEST(OllamaApiSerializeTest, ToJsonChatResponseKeepsEscapingSafe) {
+  ollama::ChatResponse original{};
+  original.model = "model";
+  original.message =
+      ollama::Message{"assistant", "line1\nline2 \"quoted\" \\slash\\"};
+
+  nlohmann::json j = original;
+  const auto dumped = j.dump();
+
+  EXPECT_EQ(dumped.find('\n'), std::string::npos);
+
+  const auto parsed = nlohmann::json::parse(dumped);
+  EXPECT_EQ(parsed.at("message").at("content").get<std::string>(),
+            original.message.content);
+}
