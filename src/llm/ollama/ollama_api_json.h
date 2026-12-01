@@ -29,6 +29,14 @@ inline void from_json(const nlohmann::json& j, ChatResponse& response) {
   j.at("done").get_to(response.done);
   j.at("done_reason").get_to(response.doneReason);
 }
+inline void to_json(nlohmann::json& j, const ChatResponse& response) {
+  j = nlohmann::json{
+      {"model", response.model},
+      {"created_at", response.createdAt},
+      {"message", response.message},
+      {"done_reason", response.doneReason},
+  };
+}
 
 }  // namespace ollama
 
