@@ -46,7 +46,8 @@ add_executable(cpp-agent-harness
       src/main.cpp 
       src/llm/ollama/ollama_client.cpp
       src/llm/ollama/ollama_api_presets.cpp
-      src/http_client.cpp   
+      src/http_client.cpp
+      src/file_logger.cpp 
 )
 
 target_include_directories(cpp-agent-harness PRIVATE src)
