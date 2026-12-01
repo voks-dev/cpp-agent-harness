@@ -34,6 +34,7 @@ inline void to_json(nlohmann::json& j, const ChatResponse& response) {
       {"model", response.model},
       {"created_at", response.createdAt},
       {"message", response.message},
+      {"done", response.done},
       {"done_reason", response.doneReason},
   };
 }
